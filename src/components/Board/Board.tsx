@@ -11,8 +11,6 @@ type Props = {
 export function Board({ board, onReveal, onFlag }: Props) {
   const gameOver = board.state === "won" || board.state === "lost";
 
-  console.log(board.cells.length);
-
   return (
     <div
       className={styles.board}

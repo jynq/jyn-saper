@@ -1,12 +1,20 @@
 import { levels } from "./data/levels";
+import { useMinesweeper } from "./hooks/useMinesweeper";
+import { LevelSelector } from "./components/LevelSelector/LevelSelector";
+import { StatusBar } from "./components/StatusBar/StatusBar";
 import { Board } from "./components/Board/Board";
 import styles from "./App.module.scss";
-import { LevelSelector } from "./components/LevelSelector/LevelSelector";
-import { useMinesweeper } from "./hooks/useMinesweeper";
 
 export default function App() {
-  const { currentLevel, board, selectLevel, reveal, flag } =
-    useMinesweeper(levels);
+  const {
+    currentLevel,
+    board,
+    selectLevel,
+    restart,
+    reveal,
+    flag,
+    remainingMines,
+  } = useMinesweeper(levels);
 
   return (
     <div className={styles.app}>
@@ -15,6 +23,11 @@ export default function App() {
         currentLevelId={currentLevel.id}
         levels={levels}
         onSelect={selectLevel}
+      />
+      <StatusBar
+        board={board}
+        onRestart={restart}
+        remainingMines={remainingMines}
       />
       <Board board={board} onReveal={reveal} onFlag={flag} />
     </div>

@@ -1,0 +1,29 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-bg);
+
+  &__mine-count {
+    font-weight: bold;
+  }
+
+  &__message {
+    font-weight: bold;
+    min-width: 6em;
+
+    &--won {
+      color: var(--color-win);
+    }
+
+    &--lost {
+      color: var(--color-lose);
+    }
+  }
+
+  &__restart {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    cursor: pointer;
+  }
+}

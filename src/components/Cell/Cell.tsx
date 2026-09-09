@@ -26,7 +26,7 @@ export function Cell({ cell, index, gameOver, onReveal, onFlag }: Props) {
     .filter(Boolean)
     .join(" ");
 
-  function handleContextMenu(event: React.MouseEvent): void {
+  function handleContextMenu(event: React.MouseEvent) {
     event.preventDefault();
     onFlag(index);
   }

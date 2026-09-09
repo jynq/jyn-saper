@@ -55,7 +55,7 @@ function neighbors(index: number, width: number, height: number): number[] {
     return result;
 }
 
-function recomputeAdjacent(cells: Cell[], width: number, height: number): void {
+function recomputeAdjacent(cells: Cell[], width: number, height: number) {
     for (let i = 0; i < cells.length; i++) {
         if (cells[i].mine) {
             cells[i].adjacent = 0;
