@@ -94,3 +94,26 @@ describe('toggleFlag', () => {
     })
 })
 
+describe('revealCell - first click safety', () => {
+    it('relocates a mine away from the first clicked cell', () => {
+        const level = makeLevel({ width: 3, height: 3, mines: [[0, 0]], mineCount: 1 })
+        let board = createBoard(level)
+        board = revealCell(board, 0)
+
+        expect(board.cells[0].mine).toBe(false)
+        expect(board.cells[0].revealed).toBe(true)
+        expect(board.state).not.toBe('lost')
+    })
+
+    it('keeps the mine in place and loses when no safe cell exists', () => {
+        const mines: [number, number][] = []
+
+        for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) mines.push([x, y])
+        const level = makeLevel({ width: 3, height: 3, mines, mineCount: 9 })
+        let board = createBoard(level)
+        board = revealCell(board, 0)
+
+        expect(board.cells[0].mine).toBe(true)
+        expect(board.state).toBe('lost')
+    })
+})

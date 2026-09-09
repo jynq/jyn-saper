@@ -136,6 +136,36 @@ function floodFillReveal(
     return hitMine;
 }
 
+function relocateMineIfNeeded(cells: Cell[], clickedIndex: number): void {
+    if (!cells[clickedIndex].mine) return;
+
+    for (let i = 0; i < cells.length; i++) {
+        if (!cells[i].mine && i !== clickedIndex) {
+            cells[clickedIndex].mine = false;
+            cells[i].mine = true;
+            return;
+        }
+    }
+}
+
+function chord(
+    cells: Cell[],
+    width: number,
+    height: number,
+    index: number,
+): boolean {
+    const around = neighbors(index, width, height);
+    const flagCount = around.filter((n) => cells[n].flagged).length;
+
+    if (flagCount !== cells[index].adjacent) return false;
+
+    for (const n of around) {
+        if (cells[n].flagged || cells[n].revealed) continue;
+        if (floodFillReveal(cells, width, height, n)) return true;
+    }
+    return false;
+}
+
 export function revealCell(board: Board, index: number): Board {
     if (board.state === "won" || board.state === "lost") return board;
     if (board.cells[index].flagged) return board;
@@ -144,10 +174,15 @@ export function revealCell(board: Board, index: number): Board {
     let state: Board["state"] = board.state;
 
     if (state === "idle") {
+        relocateMineIfNeeded(cells, index);
+        recomputeAdjacent(cells, board.width, board.height);
         state = "playing";
     }
 
-    const hitMine = floodFillReveal(cells, board.width, board.height, index);
+    const hitMine =
+        cells[index].revealed && cells[index].adjacent > 0
+            ? chord(cells, board.width, board.height, index)
+            : floodFillReveal(cells, board.width, board.height, index);
 
     if (hitMine) {
         state = "lost";
