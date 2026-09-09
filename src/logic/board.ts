@@ -89,9 +89,72 @@ export function createBoard(level: Level): Board {
     return { width: level.width, height: level.height, cells, state: "idle" };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function revealCell(board: Board, index: number): Board { return board }
+function cloneCells(cells: Cell[]): Cell[] {
+    return cells.map((cell) => ({ ...cell }));
+}
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function toggleFlag(board: Board, index: number): Board { return board }
+function checkWin(cells: Cell[]): boolean {
+    if (cells.every((cell) => cell.mine)) {
+        return cells.every((cell) => cell.flagged);
+    }
+    return cells.every((cell) => cell.mine || cell.revealed);
+}
+
+function floodFillReveal(
+    cells: Cell[],
+    width: number,
+    height: number,
+    startIndex: number,
+): boolean {
+    const queue = [startIndex];
+    const seen = new Set<number>([startIndex]);
+    let hitMine = false;
+
+    while (queue.length > 0) {
+        const index = queue.shift() || 0;
+        const cell = cells[index];
+
+        if (cell.flagged || cell.revealed) continue;
+
+        cell.revealed = true;
+
+        if (cell.mine) {
+            hitMine = true;
+            continue;
+        }
+
+        if (cell.adjacent === 0) {
+            for (const n of neighbors(index, width, height)) {
+                if (!seen.has(n) && !cells[n].revealed && !cells[n].flagged) {
+                    seen.add(n);
+                    queue.push(n);
+                }
+            }
+        }
+    }
+
+    return hitMine;
+}
+
+export function revealCell(board: Board, index: number): Board {
+    if (board.state === "won" || board.state === "lost") return board;
+    if (board.cells[index].flagged) return board;
+
+    const cells = cloneCells(board.cells);
+    let state: Board["state"] = board.state;
+
+    if (state === "idle") {
+        state = "playing";
+    }
+
+    const hitMine = floodFillReveal(cells, board.width, board.height, index);
+
+    if (hitMine) {
+        state = "lost";
+    } else if (checkWin(cells)) {
+        state = "won";
+    }
+
+    return { ...board, cells, state };
+}
 

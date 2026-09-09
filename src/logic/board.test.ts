@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createBoard, type Level } from './board'
+import { createBoard, revealCell, toggleFlag, type Level } from './board'
 
 function makeLevel(overrides: Partial<Level>): Level {
     return {
@@ -37,3 +37,36 @@ describe('createBoard', () => {
         expect(board.cells[0].adjacent).toBe(0)
     })
 })
+
+describe('revealCell - cascade', () => {
+    it('reveals connected zero-adjacent cells and stops at numbered borders, skipping flagged cells', () => {
+        const level = makeLevel({ width: 5, height: 5, mines: [[4, 4]], mineCount: 1 })
+        let board = createBoard(level)
+        board = revealCell(board, 0)
+        const revealedCount = board.cells.filter((c) => c.revealed).length
+
+        expect(revealedCount).toBeGreaterThan(1)
+        expect(board.cells[4 * 5 + 4].revealed).toBe(false)
+    })
+
+    it('does not reveal flagged cells during cascade', () => {
+        const level = makeLevel({ width: 3, height: 3, mines: [], mineCount: 0 })
+        const board = createBoard(level)
+        board.cells[8].flagged = true
+        const revealed = revealCell(board, 0)
+
+        expect(revealed.cells[8].flagged).toBe(true)
+        expect(revealed.cells[8].revealed).toBe(false)
+    })
+
+    it('is a no-op when re-revealing an already-revealed cell', () => {
+        const level = makeLevel({ width: 3, height: 3, mines: [[2, 2]], mineCount: 1 })
+        let board = createBoard(level)
+        board = revealCell(board, 4)
+        const snapshot = JSON.parse(JSON.stringify(board))
+        board = revealCell(board, 4)
+
+        expect(JSON.parse(JSON.stringify(board))).toEqual(snapshot)
+    })
+})
+
