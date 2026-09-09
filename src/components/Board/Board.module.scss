@@ -1,0 +1,5 @@
+.board {
+  display: grid;
+  border: var(--border-width-thick) solid var(--color-border);
+  width: fit-content;
+}

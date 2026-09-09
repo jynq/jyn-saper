@@ -1,0 +1,28 @@
+:root {
+  --color-bg: #c0c0c0;
+  --color-cell-hidden: #9c9c9c;
+  --color-cell-revealed: #e0e0e0;
+  --color-cell-flagged: #ffd54f;
+  --color-mine: #d32f2f;
+  --color-win: #027a02;
+  --color-lose: #d32f2f;
+  --color-border: #7a7a7a;
+  --border-width: 1px;
+  --border-width-thick: 2px;
+
+  --color-digit-1: #0000fa;
+  --color-digit-2: #027a02;
+  --color-digit-3: #fa0000;
+  --color-digit-4: #00007a;
+  --color-digit-5: #7a0002;
+  --color-digit-6: #00807b;
+  --color-digit-7: #000000;
+  --color-digit-8: #7a7a7a;
+
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+
+  --cell-size: 28px;
+  --font-size-digit: 14px;
+}
