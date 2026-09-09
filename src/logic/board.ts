@@ -158,3 +158,14 @@ export function revealCell(board: Board, index: number): Board {
     return { ...board, cells, state };
 }
 
+export function toggleFlag(board: Board, index: number): Board {
+    if (['won', 'lost'].includes(board.state)) return board;
+    if (board.cells[index].revealed) return board;
+
+    const cells = cloneCells(board.cells);
+    cells[index] = { ...cells[index], flagged: !cells[index].flagged };
+    const state: Board["state"] = checkWin(cells) ? "won" : board.state;
+
+    return { ...board, cells, state };
+}
+

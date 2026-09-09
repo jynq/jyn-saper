@@ -70,3 +70,27 @@ describe('revealCell - cascade', () => {
     })
 })
 
+describe('toggleFlag', () => {
+    it('flags and unflags a hidden cell', () => {
+        const level = makeLevel({ width: 3, height: 3, mines: [], mineCount: 0 })
+        let board = createBoard(level)
+        board = toggleFlag(board, 4)
+        expect(board.cells[4].flagged).toBe(true)
+        board = toggleFlag(board, 4)
+        expect(board.cells[4].flagged).toBe(false)
+    })
+
+    it('cannot flag a revealed cell, and cannot reveal a flagged cell', () => {
+        const level = makeLevel({ width: 3, height: 3, mines: [], mineCount: 0 })
+        let boardA = createBoard(level)
+        boardA = revealCell(boardA, 0)
+        boardA = toggleFlag(boardA, 0)
+        expect(boardA.cells[0].flagged).toBe(false)
+
+        let boardB = createBoard(level)
+        boardB = toggleFlag(boardB, 4)
+        boardB = revealCell(boardB, 4)
+        expect(boardB.cells[4].revealed).toBe(false)
+    })
+})
+
