@@ -54,7 +54,7 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
   return (
     <div
       className={`${styles.board} ${styles[`board--${state}`] ?? ""}`}
-      style={{ "--cols": width } as React.CSSProperties}
+      style={{ "--cols": width, "--rows": height } as React.CSSProperties}
       role="group"
       aria-label={`Plansza ${width} na ${height}`}
       onContextMenu={(event) => event.preventDefault()}

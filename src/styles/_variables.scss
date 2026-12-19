@@ -51,8 +51,7 @@
 
   /* Rozmiary */
   --cell-gap: 3px;
-  --cell-size: 36px;
-  --font-size-digit: 18px;
+  --cell-size-max: 36px;
   --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --transition-fast: 120ms ease;
 }
@@ -99,8 +98,7 @@
 @media (max-width: 480px) {
   :root {
     --cell-gap: 2px;
-    --cell-size: 30px;
-    --font-size-digit: 16px;
+    --cell-size-max: 32px;
   }
 }
 

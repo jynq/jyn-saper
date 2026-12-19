@@ -4,13 +4,14 @@ import {
   revealCell,
   toggleFlag,
   type Board,
-  type Level,
 } from "../logic/board";
+import { generateMines } from "../logic/random";
+import type { GameLevel } from "../data/levels";
 
 export type UseMinesweeper = {
   board: Board;
   bestTime: number | null;
-  currentLevel: Level;
+  currentLevel: GameLevel;
   elapsedSeconds: number;
   flag: (index: number) => void;
   isNewRecord: boolean;
@@ -45,7 +46,7 @@ function isFinished(board: Board) {
   return board.state === "won" || board.state === "lost";
 }
 
-export function useMinesweeper(levels: Level[]): UseMinesweeper {
+export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
   const [currentLevelId, setCurrentLevelId] = useState(levels[0].id);
   const currentLevel = levels.find((l) => l.id === currentLevelId) ?? levels[0];
   const [board, setBoard] = useState(() => createBoard(currentLevel));
@@ -57,7 +58,13 @@ export function useMinesweeper(levels: Level[]): UseMinesweeper {
 
   const validMineCount = board.cells.filter((c) => c.mine).length;
   const flaggedCount = board.cells.filter((c) => c.flagged).length;
-  const remainingMines = validMineCount - flaggedCount;
+  // Na losowej planszy miny powstają dopiero przy pierwszym ruchu,
+  // więc do tego czasu licznik pokazuje deklarowaną liczbę min.
+  const mineTotal =
+    currentLevel.random && board.state === "idle"
+      ? currentLevel.mineCount
+      : validMineCount;
+  const remainingMines = mineTotal - flaggedCount;
 
   const elapsedSeconds =
     startedAt === null
@@ -119,7 +126,23 @@ export function useMinesweeper(levels: Level[]): UseMinesweeper {
   }
 
   function reveal(index: number) {
-    applyMove(revealCell(board, index));
+    let current = board;
+    if (currentLevel.random && board.state === "idle") {
+      // Losujemy miny z pominięciem klikniętego pola i jego sąsiadów,
+      // zachowując flagi postawione przed pierwszym odkryciem.
+      const generated = createBoard({
+        ...currentLevel,
+        mines: generateMines(currentLevel, index),
+      });
+      current = {
+        ...generated,
+        cells: generated.cells.map((cell, i) => ({
+          ...cell,
+          flagged: board.cells[i].flagged,
+        })),
+      };
+    }
+    applyMove(revealCell(current, index));
   }
 
   function flag(index: number) {
