@@ -46,6 +46,10 @@ Nie dodałem funkcji wykraczających poza zakres zadania, obsługa klawiatury cz
 - obsługa klawiatury: strzałki przesuwają fokus po planszy, `Enter`/spacja odkrywa, `F` stawia flagę; pola mają opisy dla czytników ekranu;
 - animacje odkrywania pól wyłączane przy `prefers-reduced-motion`.
 
+### Losowe plansze
+
+Oprócz plansz z pliku są trzy losowe poziomy: **Łatwy** (9×9, 10 min), **Średni** (16×16, 40 min) i **Trudny** (30×16, 99 min). Miny są losowane (`src/logic/random.ts`) dopiero przy pierwszym kliknięciu, z pominięciem klikniętego pola i jego sąsiadów, więc pierwszy ruch zawsze otwiera fragment planszy. Każdy restart to nowy układ min. Rozmiar pól dopasowuje się do liczby kolumn i wierszy, żeby duże plansze mieściły się na ekranie.
+
 ## 3. Co znalazłem w danych
 
 W `saper-plansze.json` kilka poziomów zawiera dane, które wymagały obsługi w `createBoard`:
