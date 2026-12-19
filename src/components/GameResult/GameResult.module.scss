@@ -1,0 +1,72 @@
+.game-result {
+  width: 100%;
+
+  &:empty {
+    display: none;
+  }
+
+  &__banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    animation: pop-in 220ms ease-out;
+
+    &--won {
+      background: var(--color-win-soft);
+      color: var(--color-win);
+    }
+
+    &--lost {
+      background: var(--color-lose-soft);
+      color: var(--color-lose);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__record {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    // tekst w kolorze tła odznaki
+    -webkit-text-fill-color: var(--color-surface);
+  }
+
+  &__button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    font-weight: 600;
+    cursor: pointer;
+
+    -webkit-text-fill-color: var(--color-surface);
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

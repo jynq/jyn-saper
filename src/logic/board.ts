@@ -110,8 +110,9 @@ function floodFillReveal(
     const seen = new Set<number>([startIndex]);
     let hitMine = false;
 
-    while (queue.length > 0) {
-        const index = queue.shift() || 0;
+    // Kursor zamiast queue.shift(), które ma koszt O(n) przy każdym pobraniu.
+    for (let head = 0; head < queue.length; head++) {
+        const index = queue[head];
         const cell = cells[index];
 
         if (cell.flagged || cell.revealed) continue;
@@ -194,7 +195,7 @@ export function revealCell(board: Board, index: number): Board {
 }
 
 export function toggleFlag(board: Board, index: number): Board {
-    if (['won', 'lost'].includes(board.state)) return board;
+    if (board.state === "won" || board.state === "lost") return board;
     if (board.cells[index].revealed) return board;
 
     const cells = cloneCells(board.cells);
