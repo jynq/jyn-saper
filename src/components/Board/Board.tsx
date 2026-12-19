@@ -1,31 +1,74 @@
+import type React from "react";
 import type { Board as BoardType } from "../../logic/board";
 import { Cell } from "../Cell/Cell";
 import styles from "./Board.module.scss";
 
 type Props = {
   board: BoardType;
+  flagMode: boolean;
   onReveal: (index: number) => void;
   onFlag: (index: number) => void;
 };
 
-export function Board({ board, onReveal, onFlag }: Props) {
-  const gameOver = board.state === "won" || board.state === "lost";
+const arrowOffsets: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+export function Board({ board, flagMode, onReveal, onFlag }: Props) {
+  const { state, width, height } = board;
+
+  function handlePrimary(index: number) {
+    // W trybie flag kliknięcie w odkrytą cyfrę dalej działa jak "chording".
+    if (flagMode && !board.cells[index].revealed) onFlag(index);
+    else onReveal(index);
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    const target = event.target as HTMLElement;
+    const index = Number(target.dataset.index);
+    if (Number.isNaN(index)) return;
+
+    if (event.key === "f" || event.key === "F") {
+      event.preventDefault();
+      onFlag(index);
+      return;
+    }
+
+    const offset = arrowOffsets[event.key];
+    if (!offset) return;
+    event.preventDefault();
+
+    const x = Math.min(width - 1, Math.max(0, (index % width) + offset[0]));
+    const y = Math.min(
+      height - 1,
+      Math.max(0, Math.floor(index / width) + offset[1]),
+    );
+    event.currentTarget
+      .querySelector<HTMLButtonElement>(`[data-index="${y * width + x}"]`)
+      ?.focus();
+  }
 
   return (
     <div
-      className={styles.board}
-      style={{
-        gridTemplateColumns: `repeat(${board.width}, var(--cell-size))`,
-      }}
+      className={`${styles.board} ${styles[`board--${state}`] ?? ""}`}
+      style={{ "--cols": width } as React.CSSProperties}
+      role="group"
+      aria-label={`Plansza ${width} na ${height}`}
       onContextMenu={(event) => event.preventDefault()}
+      onKeyDown={handleKeyDown}
     >
       {board.cells.map((cell, index) => (
         <Cell
           key={index}
           cell={cell}
           index={index}
-          gameOver={gameOver}
-          onReveal={onReveal}
+          x={index % width}
+          y={Math.floor(index / width)}
+          gameState={state}
+          onPrimary={handlePrimary}
           onFlag={onFlag}
         />
       ))}

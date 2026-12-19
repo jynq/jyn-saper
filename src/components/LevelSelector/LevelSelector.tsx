@@ -9,25 +9,33 @@ type Props = {
 
 export function LevelSelector({ levels, currentLevelId, onSelect }: Props) {
   return (
-    <ul className={styles["level-selector"]}>
-      {levels.map((level) => {
-        const isActive = level.id === currentLevelId;
-        const itemClass = isActive
-          ? `${styles["level-selector__item"]} ${styles["level-selector__item--active"]}`
-          : styles["level-selector__item"];
+    <nav className={styles["level-selector"]} aria-label="Wybór planszy">
+      <ul className={styles["level-selector__list"]}>
+        {levels.map((level) => {
+          const isActive = level.id === currentLevelId;
+          const itemClass = isActive
+            ? `${styles["level-selector__item"]} ${styles["level-selector__item--active"]}`
+            : styles["level-selector__item"];
 
-        return (
-          <li key={level.id}>
-            <button
-              type="button"
-              className={itemClass}
-              onClick={() => onSelect(level.id)}
-            >
-              {level.name}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+          return (
+            <li key={level.id}>
+              <button
+                type="button"
+                className={itemClass}
+                aria-pressed={isActive}
+                onClick={() => onSelect(level.id)}
+              >
+                <span className={styles["level-selector__name"]}>
+                  {level.name}
+                </span>
+                <span className={styles["level-selector__size"]}>
+                  {level.width}×{level.height}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

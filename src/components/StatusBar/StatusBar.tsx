@@ -1,44 +1,58 @@
 import type { Board } from "../../logic/board";
+import { formatTime } from "../../utils/formatTime";
 import styles from "./StatusBar.module.scss";
 
 type Props = {
   board: Board;
+  bestTime: number | null;
+  elapsedSeconds: number;
   remainingMines: number;
   onRestart: () => void;
 };
 
-const messages: Record<Board["state"], string> = {
-  idle: "",
-  playing: "",
-  won: "Wygrana!",
-  lost: "Przegrana!",
+const faces: Record<Board["state"], string> = {
+  idle: "🙂",
+  playing: "🙂",
+  won: "😎",
+  lost: "😵",
 };
 
-const messageModifiers: Record<Board["state"], string> = {
-  idle: "",
-  playing: "",
-  won: "status-bar__message--won",
-  lost: "status-bar__message--lost",
-};
-
-export function StatusBar({ board, remainingMines, onRestart }: Props) {
-  const message = messages[board.state];
-  const messageClass =
-    `${styles["status-bar__message"]} ${styles[messageModifiers[board.state]] ?? ""}`.trim();
-
+export function StatusBar({
+  board,
+  bestTime,
+  elapsedSeconds,
+  remainingMines,
+  onRestart,
+}: Props) {
   return (
     <div className={styles["status-bar"]}>
-      <span className={styles["status-bar__mine-count"]}>
-        Miny: {remainingMines}
-      </span>
-      <span className={messageClass}>{message}</span>
+      <div className={styles["status-bar__stat"]}>
+        <span className={styles["status-bar__label"]}>Miny</span>
+        <span className={styles["status-bar__value"]} aria-live="polite">
+          <span aria-hidden="true">💣</span> {remainingMines}
+        </span>
+      </div>
+
       <button
         type="button"
         className={styles["status-bar__restart"]}
         onClick={onRestart}
+        title="Nowa gra"
+        aria-label="Nowa gra"
       >
-        Restart
+        <span aria-hidden="true">{faces[board.state]}</span>
       </button>
+
+      <div
+        className={`${styles["status-bar__stat"]} ${styles["status-bar__stat--right"]}`}
+      >
+        <span className={styles["status-bar__label"]}>
+          Czas{bestTime !== null ? ` · rekord ${formatTime(bestTime)}` : ""}
+        </span>
+        <span className={styles["status-bar__value"]}>
+          <span aria-hidden="true">⏱️</span> {formatTime(elapsedSeconds)}
+        </span>
+      </div>
     </div>
   );
 }

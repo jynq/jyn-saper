@@ -1,5 +1,35 @@
 .board {
   display: grid;
-  border: var(--border-width-thick) solid var(--color-border);
+  grid-template-columns: repeat(var(--cols), var(--cell-size));
+  gap: var(--cell-gap);
   width: fit-content;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+
+  &--lost {
+    animation: shake 360ms ease-in-out;
+  }
+
+  &--won {
+    box-shadow: 0 0 0 3px var(--color-win);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
 }

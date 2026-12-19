@@ -37,6 +37,15 @@ Zrobiłem całość wymaganego zakresu:
 
 Nie dodałem funkcji wykraczających poza zakres zadania, obsługa klawiatury czy walidacja danych przez dodatkową bibliotekę. Dzięki temu implementacja pozostała skupiona na wymaganym kontrakcie i regułach gry. Nie użyłem też bibliotek UI, frameworka CSS ani gotowej implementacji sapera.
 
+### Odświeżenie interfejsu
+
+- nowa szata graficzna: karta z planszą, zaokrąglone „wypukłe” pola, czytelniejsze kolory cyfr, tryb ciemny (`prefers-color-scheme`) i układ dopasowany do telefonu;
+- pasek stanu z licznikiem min, przyciskiem nowej gry z buźką i zegarem; najlepszy czas dla każdej planszy zapisywany w `localStorage`;
+- komunikat o wygranej / przegranej z przyciskiem „Zagraj jeszcze raz”; po przegranej wyróżniona mina, która wybuchła, oraz błędnie postawione flagi;
+- tryb stawiania flag (przełącznik pod planszą) dla ekranów dotykowych, gdzie nie ma prawego przycisku;
+- obsługa klawiatury: strzałki przesuwają fokus po planszy, `Enter`/spacja odkrywa, `F` stawia flagę; pola mają opisy dla czytników ekranu;
+- animacje odkrywania pól wyłączane przy `prefers-reduced-motion`.
+
 ## 3. Co znalazłem w danych
 
 W `saper-plansze.json` kilka poziomów zawiera dane, które wymagały obsługi w `createBoard`:

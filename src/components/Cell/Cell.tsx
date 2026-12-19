@@ -1,27 +1,61 @@
 import type React from "react";
-import type { Cell as CellType } from "../../logic/board";
+import type { Board, Cell as CellType } from "../../logic/board";
 import styles from "./Cell.module.scss";
 
 type Props = {
   cell: CellType;
   index: number;
-  gameOver: boolean;
-  onReveal: (index: number) => void;
+  x: number;
+  y: number;
+  gameState: Board["state"];
+  onPrimary: (index: number) => void;
   onFlag: (index: number) => void;
 };
 
-export function Cell({ cell, index, gameOver, onReveal, onFlag }: Props) {
-  const showMine = cell.mine && (cell.revealed || gameOver);
-  const digitClass =
-    cell.revealed && !cell.mine && cell.adjacent > 0
-      ? styles[`cell--digit-${cell.adjacent}`]
-      : "";
+type View = {
+  content: string;
+  label: string;
+  modifiers: string[];
+};
+
+function getView(cell: CellType, gameState: Board["state"]): View {
+  const won = gameState === "won";
+  const lost = gameState === "lost";
+
+  // Tylko mina, na którą wszedł gracz, jest oznaczona jako odkryta.
+  if (cell.mine && cell.revealed) {
+    return { content: "💥", label: "mina, wybuch", modifiers: ["revealed", "exploded"] };
+  }
+  if (cell.mine && won) {
+    return { content: "🚩", label: "mina oznaczona", modifiers: ["flagged"] };
+  }
+  if (cell.mine && lost && !cell.flagged) {
+    return { content: "💣", label: "mina", modifiers: ["revealed", "mine"] };
+  }
+  if (cell.flagged && lost && !cell.mine) {
+    return { content: "❌", label: "błędna flaga", modifiers: ["wrong-flag"] };
+  }
+  if (cell.flagged) {
+    return { content: "🚩", label: "flaga", modifiers: ["flagged"] };
+  }
+  if (cell.revealed) {
+    return cell.adjacent > 0
+      ? {
+          content: String(cell.adjacent),
+          label: `${cell.adjacent} ${cell.adjacent === 1 ? "mina" : cell.adjacent < 5 ? "miny" : "min"} obok`,
+          modifiers: ["revealed", `digit-${cell.adjacent}`],
+        }
+      : { content: "", label: "puste", modifiers: ["revealed"] };
+  }
+  return { content: "", label: "zakryte", modifiers: [] };
+}
+
+export function Cell({ cell, index, x, y, gameState, onPrimary, onFlag }: Props) {
+  const gameOver = gameState === "won" || gameState === "lost";
+  const view = getView(cell, gameState);
   const className = [
     styles.cell,
-    cell.revealed ? styles["cell--revealed"] : "",
-    cell.flagged ? styles["cell--flagged"] : "",
-    showMine ? styles["cell--mine"] : "",
-    digitClass,
+    ...view.modifiers.map((modifier) => styles[`cell--${modifier}`]),
   ]
     .filter(Boolean)
     .join(" ");
@@ -35,13 +69,13 @@ export function Cell({ cell, index, gameOver, onReveal, onFlag }: Props) {
     <button
       type="button"
       className={className}
-      onClick={() => onReveal(index)}
+      data-index={index}
+      aria-label={`Pole ${x + 1}, ${y + 1}: ${view.label}`}
+      onClick={() => onPrimary(index)}
       onContextMenu={handleContextMenu}
       disabled={gameOver}
     >
-      {showMine ? "💣" : ""}
-      {!showMine && cell.revealed && cell.adjacent > 0 ? cell.adjacent : ""}
-      {!showMine && !cell.revealed && cell.flagged ? "🚩" : ""}
+      {view.content}
     </button>
   );
 }
