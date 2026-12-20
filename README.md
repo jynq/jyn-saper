@@ -2,6 +2,8 @@
 
 Minesweeper in the browser, built with React 19 and TypeScript (Vite, SCSS modules). The game's interface is in Polish.
 
+**Play online:** https://jynq.github.io/saper/
+
 ## Getting started
 
 Requires Node.js (tested on `v23.7.0`).
@@ -47,3 +49,7 @@ src/
 ## Board data
 
 Loading levels from JSON tolerates errors in the data: duplicate mines are merged, mines outside the board are skipped, and the mine counter uses the actual mines on the board rather than the declared `mineCount`.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`: lint, tests and build, then the `dist` folder is published to GitHub Pages. The workflow can also be started by hand from the Actions tab.
