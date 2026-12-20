@@ -1,49 +1,49 @@
 # Saper
 
-Gra Saper w przeglądarce, napisana w React 19 i TypeScript (Vite, SCSS modules).
+Minesweeper in the browser, built with React 19 and TypeScript (Vite, SCSS modules). The game's interface is in Polish.
 
-## Uruchomienie
+## Getting started
 
-Wymagany Node.js (testowane na `v23.7.0`).
+Requires Node.js (tested on `v23.7.0`).
 
 ```bash
 npm install
-npm run dev      # serwer deweloperski, domyślnie http://localhost:5173
-npm run test     # testy (vitest)
+npm run dev      # dev server, by default at http://localhost:5173
+npm run test     # tests (vitest)
 npm run lint     # ESLint
-npm run build    # sprawdzenie typów i build produkcyjny
+npm run build    # type check and production build
 ```
 
-## Funkcje
+## Features
 
-- **Plansze:** gotowe plansze z pliku `src/data/saper-plansze.json` oraz trzy losowe poziomy: Łatwy (9×9, 10 min), Średni (16×16, 40 min) i Trudny (30×16, 99 min).
-- **Bezpieczny start:** pierwsze kliknięcie nigdy nie trafia na minę. Na losowych planszach miny są rozmieszczane dopiero po pierwszym ruchu, z pominięciem klikniętego pola i jego sąsiadów.
-- **Rozgrywka:** kaskadowe odkrywanie pustych pól, flagi, odkrywanie sąsiadów kliknięciem w cyfrę (chording), licznik min, zegar i najlepszy czas dla każdej planszy zapisywany w `localStorage`.
-- **Koniec gry:** komunikat o wygranej lub przegranej z przyciskiem „Zagraj jeszcze raz”; po przegranej widać wszystkie miny, minę, która wybuchła, i błędnie postawione flagi.
-- **Wygląd:** tryb ciemny (wg ustawień systemu), układ dopasowany do telefonu, animacje wyłączane przy `prefers-reduced-motion`.
+- **Boards:** predefined boards from `src/data/saper-plansze.json` plus three random levels: Easy / Łatwy (9×9, 10 mines), Medium / Średni (16×16, 40 mines) and Hard / Trudny (30×16, 99 mines).
+- **Safe start:** the first click never hits a mine. On random boards, mines are placed only after the first move, skipping the clicked cell and its neighbours.
+- **Gameplay:** cascading reveal of empty cells, flags, revealing neighbours by clicking a number (chording), a mine counter, a timer and a best time for each board saved in `localStorage`.
+- **Game over:** a win or loss message with a "Play again" button; after a loss, all mines are shown, along with the mine that exploded and any wrongly placed flags.
+- **Look and feel:** dark mode (follows system settings), mobile-friendly layout, animations disabled with `prefers-reduced-motion`.
 
-## Sterowanie
+## Controls
 
-| Akcja | Mysz | Klawiatura |
+| Action | Mouse | Keyboard |
 | --- | --- | --- |
-| Odkryj pole | lewy przycisk | `Enter` / spacja |
-| Postaw / zdejmij flagę | prawy przycisk | `F` |
-| Ruch po planszy | – | strzałki |
+| Reveal a cell | left click | `Enter` / space |
+| Place / remove a flag | right click | `F` |
+| Move around the board | – | arrow keys |
 
-Na ekranach dotykowych flagi stawia się po włączeniu trybu flag przełącznikiem pod planszą.
+On touch screens, turn on flag mode with the toggle below the board to place flags.
 
-## Struktura
+## Project structure
 
 ```
 src/
-  logic/board.ts       logika planszy (czyste funkcje: tworzenie, odkrywanie, flagi)
-  logic/random.ts      losowanie min dla losowych poziomów
-  data/levels.ts       lista poziomów (z pliku JSON i losowych)
-  hooks/useMinesweeper.ts  stan gry, zegar, najlepsze czasy
-  components/          Board, Cell, StatusBar, LevelSelector, GameResult
-  styles/_variables.scss   wspólne zmienne (kolory, odstępy, motyw ciemny)
+  logic/board.ts           board logic (pure functions: creating, revealing, flagging)
+  logic/random.ts          mine placement for random levels
+  data/levels.ts           list of levels (from the JSON file and random ones)
+  hooks/useMinesweeper.ts  game state, timer, best times
+  components/              Board, Cell, StatusBar, LevelSelector, GameResult
+  styles/_variables.scss   shared variables (colours, spacing, dark theme)
 ```
 
-## Dane plansz
+## Board data
 
-Wczytywanie poziomów z JSON-a jest odporne na błędy w danych: zduplikowane miny są scalane, miny spoza planszy pomijane, a licznik min liczy faktyczne miny zamiast deklarowanego `mineCount`.
+Loading levels from JSON tolerates errors in the data: duplicate mines are merged, mines outside the board are skipped, and the mine counter uses the actual mines on the board rather than the declared `mineCount`.
