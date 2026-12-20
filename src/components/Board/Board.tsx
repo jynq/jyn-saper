@@ -21,7 +21,7 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
   const { state, width, height } = board;
 
   function handlePrimary(index: number) {
-    // W trybie flag kliknięcie w odkrytą cyfrę dalej działa jak "chording".
+    // In flag mode a click on a revealed number still chords.
     if (flagMode && !board.cells[index].revealed) onFlag(index);
     else onReveal(index);
   }

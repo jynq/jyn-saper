@@ -15,8 +15,8 @@ export function GameResult({
   isNewRecord,
   onRestart,
 }: Props) {
-  // Region aria-live musi istnieć w DOM zawsze, żeby czytniki ekranu
-  // ogłosiły pojawiający się w nim komunikat.
+  // The aria-live region must always be in the DOM, otherwise screen readers
+  // don't announce the message when it appears.
   return (
     <div role="status" aria-live="polite" className={styles["game-result"]}>
       {state === "won" && (
