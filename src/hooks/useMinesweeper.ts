@@ -38,7 +38,7 @@ function writeBestTimes(times: BestTimes) {
   try {
     localStorage.setItem(BEST_TIMES_KEY, JSON.stringify(times));
   } catch {
-    // Brak dostępu do localStorage (np. tryb prywatny) nie może psuć gry.
+    // localStorage may be unavailable (e.g. private mode); that must not break the game.
   }
 }
 
@@ -58,8 +58,8 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
 
   const validMineCount = board.cells.filter((c) => c.mine).length;
   const flaggedCount = board.cells.filter((c) => c.flagged).length;
-  // Na losowej planszy miny powstają dopiero przy pierwszym ruchu,
-  // więc do tego czasu licznik pokazuje deklarowaną liczbę min.
+  // Random boards get their mines on the first reveal, so until then
+  // the counter shows the declared mine count.
   const mineTotal =
     currentLevel.random && board.state === "idle"
       ? currentLevel.mineCount
@@ -83,13 +83,10 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
     setIsNewRecord(false);
   }
 
-  // Wspólna obsługa przejścia planszy do nowego stanu: start i stop
-  // zegara oraz zapis rekordu po wygranej.
   function applyMove(next: Board) {
     if (next === board) return;
     const time = Date.now();
-    // Zegar rusza dopiero przy pierwszym odkryciu (flagowanie go nie startuje),
-    // chyba że gra kończy się samymi flagami.
+    // Flagging alone doesn't start the timer, unless the game is won by flags alone.
     const start = startedAt ?? (next.state === "idle" ? null : time);
 
     if (startedAt === null && start !== null) setStartedAt(start);
@@ -128,8 +125,7 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
   function reveal(index: number) {
     let current = board;
     if (currentLevel.random && board.state === "idle") {
-      // Losujemy miny z pominięciem klikniętego pola i jego sąsiadów,
-      // zachowując flagi postawione przed pierwszym odkryciem.
+      // Keep flags placed before the first reveal.
       const generated = createBoard({
         ...currentLevel,
         mines: generateMines(currentLevel, index),

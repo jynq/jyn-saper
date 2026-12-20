@@ -11,13 +11,13 @@ export type Cell = {
     mine: boolean
     revealed: boolean
     flagged: boolean
-    adjacent: number // liczba min w 8 sąsiednich polach
+    adjacent: number
 }
 
 export type Board = {
     width: number
     height: number
-    cells: Cell[] // wiersz po wierszu; indeks pola = y * width + x
+    cells: Cell[] // row-major: index = y * width + x
     state: 'idle' | 'playing' | 'won' | 'lost'
 }
 
@@ -110,7 +110,7 @@ function floodFillReveal(
     const seen = new Set<number>([startIndex]);
     let hitMine = false;
 
-    // Kursor zamiast queue.shift(), które ma koszt O(n) przy każdym pobraniu.
+    // Index cursor instead of queue.shift(), which is O(n) per call.
     for (let head = 0; head < queue.length; head++) {
         const index = queue[head];
         const cell = cells[index];
