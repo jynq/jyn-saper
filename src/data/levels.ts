@@ -3,7 +3,6 @@ import raw from './saper-plansze.json'
 
 type LevelsFile = { levels: Level[] }
 
-/** Poziom gry: plansza z pliku albo losowa (miny losowane przy pierwszym ruchu). */
 export type GameLevel = Level & { random?: boolean }
 
 export const randomLevels: GameLevel[] = [
