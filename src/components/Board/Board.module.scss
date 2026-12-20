@@ -1,6 +1,5 @@
 .board {
-  // Rozmiar pola zależy od liczby kolumn, żeby duże plansze mieściły się
-  // na ekranie (szerokość i wysokość); poniżej 22px plansza przewija się w poziomie.
+  // Cells shrink so large boards fit the viewport; below 22px the board scrolls horizontally.
   --cell-size: clamp(
     22px,
     min(
