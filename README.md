@@ -2,7 +2,7 @@
 
 Minesweeper in the browser, built with React 19 and TypeScript (Vite, SCSS modules). The game's interface is in Polish.
 
-**Play online:** https://jynq.github.io/saper/
+**Play online:** https://jynq.github.io/jyn-saper/
 
 ## Getting started
 
