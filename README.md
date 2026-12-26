@@ -52,4 +52,4 @@ Loading levels from JSON tolerates errors in the data: duplicate mines are merge
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: lint, tests and build, then the `dist` folder is published to GitHub Pages. The workflow can also be started by hand from the Actions tab.
+`.github/workflows/deploy.yml` runs lint, tests and build on every pull request and push to `main`. Pushes to `main` also publish the `dist` folder to GitHub Pages. The workflow can also be started by hand from the Actions tab.

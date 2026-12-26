@@ -7,6 +7,23 @@
   min-height: 100vh;
 }
 
+.app__brand {
+  align-self: flex-start;
+  padding: var(--spacing-xs) 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+
+  span {
+    color: var(--color-accent);
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
 .app__header {
   text-align: center;
 }
@@ -21,7 +38,7 @@
   letter-spacing: -0.02em;
 }
 
-.app__logo {
+.app__icon {
   display: inline-grid;
   place-items: center;
   width: 1.4em;
