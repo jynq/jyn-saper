@@ -1,8 +1,9 @@
 .game-result {
   width: 100%;
 
+  // Cancels the parent gap; display: none would hide the live region from screen readers.
   &:empty {
-    display: none;
+    margin-top: calc(-1 * var(--spacing-md));
   }
 
   &__banner {

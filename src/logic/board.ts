@@ -70,7 +70,6 @@ function recomputeAdjacent(cells: Cell[], width: number, height: number) {
     }
 }
 
-
 export function createBoard(level: Level): Board {
     const mineIndexes = sanitizeMineIndexes(level);
     const total = level.width * level.height;
@@ -110,7 +109,6 @@ function floodFillReveal(
     const seen = new Set<number>([startIndex]);
     let hitMine = false;
 
-    // Index cursor instead of queue.shift(), which is O(n) per call.
     for (let head = 0; head < queue.length; head++) {
         const index = queue[head];
         const cell = cells[index];
@@ -149,18 +147,23 @@ function relocateMineIfNeeded(cells: Cell[], clickedIndex: number): void {
     }
 }
 
+function canChord({ cells, width, height }: Board, index: number): boolean {
+    const around = neighbors(index, width, height);
+    const flagCount = around.filter((n) => cells[n].flagged).length;
+
+    return (
+        flagCount === cells[index].adjacent &&
+        around.some((n) => !cells[n].flagged && !cells[n].revealed)
+    );
+}
+
 function chord(
     cells: Cell[],
     width: number,
     height: number,
     index: number,
 ): boolean {
-    const around = neighbors(index, width, height);
-    const flagCount = around.filter((n) => cells[n].flagged).length;
-
-    if (flagCount !== cells[index].adjacent) return false;
-
-    for (const n of around) {
+    for (const n of neighbors(index, width, height)) {
         if (cells[n].flagged || cells[n].revealed) continue;
         if (floodFillReveal(cells, width, height, n)) return true;
     }
@@ -170,6 +173,7 @@ function chord(
 export function revealCell(board: Board, index: number): Board {
     if (board.state === "won" || board.state === "lost") return board;
     if (board.cells[index].flagged) return board;
+    if (board.cells[index].revealed && !canChord(board, index)) return board;
 
     const cells = cloneCells(board.cells);
     let state: Board["state"] = board.state;
@@ -181,7 +185,7 @@ export function revealCell(board: Board, index: number): Board {
     }
 
     const hitMine =
-        cells[index].revealed && cells[index].adjacent > 0
+        cells[index].revealed
             ? chord(cells, board.width, board.height, index)
             : floodFillReveal(cells, board.width, board.height, index);
 
@@ -204,4 +208,3 @@ export function toggleFlag(board: Board, index: number): Board {
 
     return { ...board, cells, state };
 }
-
