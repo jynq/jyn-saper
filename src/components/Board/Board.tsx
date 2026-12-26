@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type React from "react";
 import type { Board as BoardType } from "../../logic/board";
 import { Cell } from "../Cell/Cell";
@@ -19,6 +20,8 @@ const arrowOffsets: Record<string, [number, number]> = {
 
 export function Board({ board, flagMode, onReveal, onFlag }: Props) {
   const { state, width, height } = board;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const tabStop = activeIndex < board.cells.length ? activeIndex : 0;
 
   function handlePrimary(index: number) {
     // In flag mode a click on a revealed number still chords.
@@ -27,6 +30,8 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+
     const target = event.target as HTMLElement;
     const index = Number(target.dataset.index);
     if (Number.isNaN(index)) return;
@@ -68,8 +73,10 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
           x={index % width}
           y={Math.floor(index / width)}
           gameState={state}
+          isTabStop={index === tabStop}
           onPrimary={handlePrimary}
           onFlag={onFlag}
+          onFocus={setActiveIndex}
         />
       ))}
     </div>
