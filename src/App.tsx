@@ -24,9 +24,16 @@ export default function App() {
 
   return (
     <div className={styles.app}>
+      <a
+        className={styles.app__brand}
+        href="https://jyn.com.pl"
+        aria-label="JYN, strona główna autora"
+      >
+        <span>&lt;</span>JYN<span>/&gt;</span>
+      </a>
       <header className={styles.app__header}>
         <h1 className={styles.app__title}>
-          <span className={styles.app__logo} aria-hidden="true">
+          <span className={styles.app__icon} aria-hidden="true">
             💣
           </span>
           Saper

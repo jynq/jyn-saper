@@ -7,6 +7,11 @@ import {
 } from "../logic/board";
 import { generateMines } from "../logic/random";
 import type { GameLevel } from "../data/levels";
+import {
+  readBestTimes,
+  writeBestTimes,
+  type BestTimes,
+} from "../utils/bestTimes";
 
 export type UseMinesweeper = {
   board: Board;
@@ -21,29 +26,8 @@ export type UseMinesweeper = {
   selectLevel: (id: string) => void;
 };
 
-const BEST_TIMES_KEY = "saper:best-times";
-
-type BestTimes = Record<string, number>;
-
-function readBestTimes(): BestTimes {
-  try {
-    const raw = localStorage.getItem(BEST_TIMES_KEY);
-    return raw ? (JSON.parse(raw) as BestTimes) : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeBestTimes(times: BestTimes) {
-  try {
-    localStorage.setItem(BEST_TIMES_KEY, JSON.stringify(times));
-  } catch {
-    // localStorage may be unavailable (e.g. private mode); that must not break the game.
-  }
-}
-
-function isFinished(board: Board) {
-  return board.state === "won" || board.state === "lost";
+function secondsBetween(start: number, end: number) {
+  return Math.max(0, Math.floor((end - start) / 1000));
 }
 
 export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
@@ -51,8 +35,7 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
   const currentLevel = levels.find((l) => l.id === currentLevelId) ?? levels[0];
   const [board, setBoard] = useState(() => createBoard(currentLevel));
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [finishedAt, setFinishedAt] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [bestTimes, setBestTimes] = useState<BestTimes>(readBestTimes);
   const [isNewRecord, setIsNewRecord] = useState(false);
 
@@ -64,22 +47,21 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
     currentLevel.random && board.state === "idle"
       ? currentLevel.mineCount
       : validMineCount;
-  const remainingMines = mineTotal - flaggedCount;
-
-  const elapsedSeconds =
-    startedAt === null
-      ? 0
-      : Math.max(0, Math.floor(((finishedAt ?? now) - startedAt) / 1000));
+  const remainingMines =
+    board.state === "won" ? 0 : mineTotal - flaggedCount;
 
   useEffect(() => {
-    if (board.state !== "playing") return;
-    const id = window.setInterval(() => setNow(Date.now()), 250);
+    if (board.state !== "playing" || startedAt === null) return;
+    const id = window.setInterval(
+      () => setElapsedSeconds(secondsBetween(startedAt, Date.now())),
+      250,
+    );
     return () => window.clearInterval(id);
-  }, [board.state]);
+  }, [board.state, startedAt]);
 
   function resetTimer() {
     setStartedAt(null);
-    setFinishedAt(null);
+    setElapsedSeconds(0);
     setIsNewRecord(false);
   }
 
@@ -92,20 +74,21 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
     if (startedAt === null && start !== null) setStartedAt(start);
     setBoard(next);
 
-    if (isFinished(next)) {
-      setFinishedAt(time);
-      setNow(time);
+    if (next.state !== "won" && next.state !== "lost") return;
+    const seconds = secondsBetween(start ?? time, time);
+    setElapsedSeconds(seconds);
 
-      if (next.state === "won") {
-        const seconds = Math.floor((time - (start ?? time)) / 1000);
-        const previous = bestTimes[currentLevel.id];
-        if (previous === undefined || seconds < previous) {
-          const updated = { ...bestTimes, [currentLevel.id]: seconds };
-          setBestTimes(updated);
-          writeBestTimes(updated);
-          setIsNewRecord(true);
-        }
-      }
+    if (next.state === "won") {
+      // Read again so records saved in another tab are not overwritten.
+      const saved = { ...bestTimes, ...readBestTimes() };
+      const previous = saved[currentLevel.id];
+      const isRecord = previous === undefined || seconds < previous;
+      const updated = isRecord
+        ? { ...saved, [currentLevel.id]: seconds }
+        : saved;
+      if (isRecord) writeBestTimes(updated);
+      setBestTimes(updated);
+      setIsNewRecord(isRecord);
     }
   }
 
@@ -123,6 +106,8 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
   }
 
   function reveal(index: number) {
+    if (board.cells[index].flagged) return;
+
     let current = board;
     if (currentLevel.random && board.state === "idle") {
       // Keep flags placed before the first reveal.

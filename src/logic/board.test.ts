@@ -117,3 +117,35 @@ describe('revealCell - first click safety', () => {
         expect(board.state).toBe('lost')
     })
 })
+
+describe('revealCell - chording', () => {
+    const level = makeLevel({ mines: [[0, 0]], mineCount: 1 })
+    const opened = () => revealCell(createBoard(level), 4)
+
+    it('returns the same board when the flags do not match the number', () => {
+        const board = opened()
+        expect(revealCell(board, 4)).toBe(board)
+    })
+
+    it('reveals the remaining neighbours and wins when the flag is right', () => {
+        const board = revealCell(toggleFlag(opened(), 0), 4)
+        expect(board.state).toBe('won')
+        expect(board.cells[0].revealed).toBe(false)
+    })
+
+    it('loses when the flag is wrong', () => {
+        const board = revealCell(toggleFlag(opened(), 8), 4)
+        expect(board.state).toBe('lost')
+        expect(board.cells[0].revealed).toBe(true)
+    })
+})
+
+describe('winning by flags', () => {
+    it('wins an all-mines board once every cell is flagged', () => {
+        let board = createBoard(makeLevel({ width: 2, height: 1, mines: [[0, 0], [1, 0]], mineCount: 2 }))
+        board = toggleFlag(board, 0)
+        expect(board.state).toBe('idle')
+        board = toggleFlag(board, 1)
+        expect(board.state).toBe('won')
+    })
+})

@@ -8,8 +8,10 @@ type Props = {
   x: number;
   y: number;
   gameState: Board["state"];
+  isTabStop: boolean;
   onPrimary: (index: number) => void;
   onFlag: (index: number) => void;
+  onFocus: (index: number) => void;
 };
 
 type View = {
@@ -50,7 +52,17 @@ function getView(cell: CellType, gameState: Board["state"]): View {
   return { content: "", label: "zakryte", modifiers: [] };
 }
 
-export function Cell({ cell, index, x, y, gameState, onPrimary, onFlag }: Props) {
+export function Cell({
+  cell,
+  index,
+  x,
+  y,
+  gameState,
+  isTabStop,
+  onPrimary,
+  onFlag,
+  onFocus,
+}: Props) {
   const gameOver = gameState === "won" || gameState === "lost";
   const view = getView(cell, gameState);
   const className = [
@@ -73,7 +85,9 @@ export function Cell({ cell, index, x, y, gameState, onPrimary, onFlag }: Props)
       aria-label={`Pole ${x + 1}, ${y + 1}: ${view.label}`}
       onClick={() => onPrimary(index)}
       onContextMenu={handleContextMenu}
-      disabled={gameOver}
+      onFocus={() => onFocus(index)}
+      tabIndex={isTabStop ? 0 : -1}
+      aria-disabled={gameOver}
     >
       {view.content}
     </button>
