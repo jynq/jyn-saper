@@ -2,7 +2,7 @@
 
 **English** | [Polski](README.pl.md)
 
-Minesweeper in the browser, built with React, TypeScript and Vite. The interface is in Polish.
+Minesweeper in the browser, built with React, TypeScript and Vite. Polish and English interface.
 
 **Play online:** https://saper.jyn.com.pl
 
@@ -10,7 +10,7 @@ Minesweeper in the browser, built with React, TypeScript and Vite. The interface
 
 - Predefined boards and three random levels (9×9, 16×16, 30×16); the first click is always safe
 - Cascading reveal, flags, chording, mine counter, timer and best times
-- Dark mode and a mobile layout with a flag toggle
+- Light and dark theme and a mobile layout with a flag toggle
 
 ## Controls
 

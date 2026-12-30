@@ -1,12 +1,16 @@
 import { useState } from "react";
+import { version } from "../package.json";
 import { levels } from "./data/levels";
+import { useLanguage } from "./hooks/useLanguage";
 import { useMinesweeper } from "./hooks/useMinesweeper";
 import { LevelSelector } from "./components/LevelSelector/LevelSelector";
 import { StatusBar } from "./components/StatusBar/StatusBar";
 import { Board } from "./components/Board/Board";
 import { GameResult } from "./components/GameResult/GameResult";
+import { TopBar } from "./components/TopBar/TopBar";
 import styles from "./App.module.scss";
 
+const YEAR = new Date().getFullYear();
 export default function App() {
   const {
     bestTime,
@@ -21,25 +25,20 @@ export default function App() {
     selectLevel,
   } = useMinesweeper(levels);
   const [flagMode, setFlagMode] = useState(false);
+  const { text } = useLanguage();
 
   return (
     <div className={styles.app}>
-      <a
-        className={styles.app__brand}
-        href="https://jyn.com.pl"
-        aria-label="JYN, strona główna autora"
-      >
-        <span>&lt;</span>JYN<span>/&gt;</span>
-      </a>
+      <TopBar />
       <header className={styles.app__header}>
         <h1 className={styles.app__title}>
           <span className={styles.app__icon} aria-hidden="true">
             💣
           </span>
-          Saper
+          {text.title}
         </h1>
         <p className={styles.app__subtitle}>
-          Odkryj wszystkie bezpieczne pola i nie trafiaj na minę.
+          {text.subtitle}
         </p>
       </header>
 
@@ -78,24 +77,28 @@ export default function App() {
             onClick={() => setFlagMode((mode) => !mode)}
           >
             <span aria-hidden="true">{flagMode ? "🚩" : "⛏️"}</span>
-            {flagMode ? "Tryb: stawianie flag" : "Tryb: odkrywanie"}
+            {flagMode ? text.modeFlag : text.modeReveal}
           </button>
         </div>
       </main>
 
-      <footer className={styles.app__help}>
+      <div className={styles.app__help}>
         <span>
-          <kbd>Lewy klik</kbd> odkrywa pole
+          <kbd>{text.help.leftClick}</kbd> {text.help.reveals}
         </span>
         <span>
-          <kbd>Prawy klik</kbd> lub <kbd>F</kbd> stawia flagę
+          <kbd>{text.help.rightClick}</kbd> {text.help.or} <kbd>F</kbd> {text.help.flags}
         </span>
         <span>
-          Klik w cyfrę odkrywa sąsiadów, gdy flagi się zgadzają
+          {text.help.chord}
         </span>
         <span>
-          <kbd>←↑→↓</kbd> poruszanie po planszy
+          <kbd>←↑→↓</kbd> {text.help.arrows}
         </span>
+      </div>
+
+      <footer className={styles.app__footer}>
+        © {YEAR} Łukasz Filip Jyn. {text.rights} v{version}
       </footer>
     </div>
   );

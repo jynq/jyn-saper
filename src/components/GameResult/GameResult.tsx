@@ -1,3 +1,4 @@
+import { useLanguage } from "../../hooks/useLanguage";
 import type { Board } from "../../logic/board";
 import { formatTime } from "../../utils/formatTime";
 import styles from "./GameResult.module.scss";
@@ -15,6 +16,7 @@ export function GameResult({
   isNewRecord,
   onRestart,
 }: Props) {
+  const { text } = useLanguage();
   return (
     <div role="status" aria-live="polite" className={styles["game-result"]}>
       {state === "won" && (
@@ -22,10 +24,10 @@ export function GameResult({
           className={`${styles["game-result__banner"]} ${styles["game-result__banner--won"]}`}
         >
           <span className={styles["game-result__text"]}>
-            <strong>Wygrana!</strong> Czas: {formatTime(elapsedSeconds)}
+            <strong>{text.result.won}</strong> {text.result.time(formatTime(elapsedSeconds))}
             {isNewRecord && (
               <span className={styles["game-result__record"]}>
-                Nowy rekord!
+                {text.result.record}
               </span>
             )}
           </span>
@@ -34,7 +36,7 @@ export function GameResult({
             className={styles["game-result__button"]}
             onClick={onRestart}
           >
-            Zagraj jeszcze raz
+            {text.result.playAgain}
           </button>
         </div>
       )}
@@ -43,14 +45,14 @@ export function GameResult({
           className={`${styles["game-result__banner"]} ${styles["game-result__banner--lost"]}`}
         >
           <span className={styles["game-result__text"]}>
-            <strong>Boom! Przegrana.</strong> Spróbuj jeszcze raz.
+            <strong>{text.result.lost}</strong> {text.result.tryAgain}
           </span>
           <button
             type="button"
             className={styles["game-result__button"]}
             onClick={onRestart}
           >
-            Nowa gra
+            {text.newGame}
           </button>
         </div>
       )}

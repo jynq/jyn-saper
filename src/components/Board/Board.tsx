@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type React from "react";
+import { useLanguage } from "../../hooks/useLanguage";
 import type { Board as BoardType } from "../../logic/board";
 import { Cell } from "../Cell/Cell";
 import styles from "./Board.module.scss";
@@ -19,6 +20,7 @@ const arrowOffsets: Record<string, [number, number]> = {
 };
 
 export function Board({ board, flagMode, onReveal, onFlag }: Props) {
+  const { text } = useLanguage();
   const { state, width, height } = board;
   const [activeIndex, setActiveIndex] = useState(0);
   const tabStop = activeIndex < board.cells.length ? activeIndex : 0;
@@ -60,7 +62,7 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
       className={`${styles.board} ${styles[`board--${state}`] ?? ""}`}
       style={{ "--cols": width, "--rows": height } as React.CSSProperties}
       role="group"
-      aria-label={`Plansza ${width} na ${height}`}
+      aria-label={text.board(width, height)}
       onContextMenu={(event) => event.preventDefault()}
       onKeyDown={handleKeyDown}
     >

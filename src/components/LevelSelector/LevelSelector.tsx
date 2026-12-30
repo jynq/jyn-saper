@@ -1,3 +1,4 @@
+import { useLanguage } from "../../hooks/useLanguage";
 import type { GameLevel } from "../../data/levels";
 import styles from "./LevelSelector.module.scss";
 
@@ -8,13 +9,14 @@ type Props = {
 };
 
 export function LevelSelector({ levels, currentLevelId, onSelect }: Props) {
+  const { text } = useLanguage();
   const groups = [
-    { title: "Losowa plansza", items: levels.filter((level) => level.random) },
-    { title: "Plansze z pliku", items: levels.filter((level) => !level.random) },
+    { title: text.levelPicker.random, items: levels.filter((level) => level.random) },
+    { title: text.levelPicker.file, items: levels.filter((level) => !level.random) },
   ].filter((group) => group.items.length > 0);
 
   return (
-    <nav className={styles["level-selector"]} aria-label="Wybór planszy">
+    <nav className={styles["level-selector"]} aria-label={text.levelPicker.label}>
       {groups.map((group) => (
         <div key={group.title} className={styles["level-selector__group"]}>
           <h2 className={styles["level-selector__title"]}>{group.title}</h2>
@@ -34,11 +36,11 @@ export function LevelSelector({ levels, currentLevelId, onSelect }: Props) {
                     onClick={() => onSelect(level.id)}
                   >
                     <span className={styles["level-selector__name"]}>
-                      {level.name}
+                      {text.levels[level.id] ?? level.name}
                     </span>
                     <span className={styles["level-selector__size"]}>
                       {level.width}×{level.height}
-                      {level.random ? ` · ${level.mineCount} min` : ""}
+                      {level.random ? ` · ${text.levelPicker.mines(level.mineCount)}` : ""}
                     </span>
                   </button>
                 </li>
