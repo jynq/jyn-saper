@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --color-accent: #4f46e5;
   --color-accent-hover: #4338ca;
@@ -53,44 +53,44 @@
   --transition-fast: 120ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-accent: #818cf8;
-    --color-accent-hover: #a5b4fc;
-    --color-accent-soft: #312e81;
-    --color-on-accent: #1e1b4b;
-    --color-text: #e2e8f0;
-    --color-text-muted: #94a3b8;
-    --color-page-bg: #0f172a;
-    --color-page-bg-2: #1e1b4b;
-    --color-surface: #1e293b;
-    --color-surface-2: #273449;
-    --color-border: #334155;
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-    --color-cell-hidden: #4f46e5;
-    --color-cell-hidden-top: #6366f1;
-    --color-cell-hidden-hover: #6d72f3;
-    --color-cell-revealed: #0f172a;
-    --color-cell-revealed-border: #1e293b;
-    --color-mine: #450a0a;
-    --color-flag-wrong: #422006;
-    --color-win: #4ade80;
-    --color-win-soft: #14532d;
-    --color-lose: #f87171;
-    --color-lose-soft: #450a0a;
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
+  --color-accent-soft: #312e81;
+  --color-on-accent: #1e1b4b;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-page-bg: #0f172a;
+  --color-page-bg-2: #1e1b4b;
+  --color-surface: #1e293b;
+  --color-surface-2: #273449;
+  --color-border: #334155;
 
-    --color-digit-1: #60a5fa;
-    --color-digit-2: #4ade80;
-    --color-digit-3: #f87171;
-    --color-digit-4: #c084fc;
-    --color-digit-5: #fbbf24;
-    --color-digit-6: #22d3ee;
-    --color-digit-7: #f1f5f9;
-    --color-digit-8: #94a3b8;
+  --color-cell-hidden: #4f46e5;
+  --color-cell-hidden-top: #6366f1;
+  --color-cell-hidden-hover: #6d72f3;
+  --color-cell-revealed: #0f172a;
+  --color-cell-revealed-border: #1e293b;
+  --color-mine: #450a0a;
+  --color-flag-wrong: #422006;
+  --color-win: #4ade80;
+  --color-win-soft: #14532d;
+  --color-lose: #f87171;
+  --color-lose-soft: #450a0a;
 
-    --shadow-card: 0 10px 30px -12px rgb(0 0 0 / 60%);
-    --shadow-cell: inset 0 -3px 0 rgb(0 0 0 / 25%);
-  }
+  --color-digit-1: #60a5fa;
+  --color-digit-2: #4ade80;
+  --color-digit-3: #f87171;
+  --color-digit-4: #c084fc;
+  --color-digit-5: #fbbf24;
+  --color-digit-6: #22d3ee;
+  --color-digit-7: #f1f5f9;
+  --color-digit-8: #94a3b8;
+
+  --shadow-card: 0 10px 30px -12px rgb(0 0 0 / 60%);
+  --shadow-cell: inset 0 -3px 0 rgb(0 0 0 / 25%);
 }
 
 @media (max-width: 480px) {
@@ -135,4 +135,10 @@ button {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

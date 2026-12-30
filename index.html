@@ -10,6 +10,16 @@
       content="Saper w przeglądarce: losowe plansze na trzech poziomach trudności, rekordy czasu i sterowanie z klawiatury."
     />
     <title>Saper</title>
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('jyn-theme');
+        } catch (error) {}
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

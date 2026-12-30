@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Saper w przeglądarce zbudowany w React, TypeScript i Vite. Interfejs po polsku.
+Saper w przeglądarce zbudowany w React, TypeScript i Vite. Interfejs po polsku i po angielsku.
 
 **Zagraj online:** https://saper.jyn.com.pl
 
@@ -10,7 +10,7 @@ Saper w przeglądarce zbudowany w React, TypeScript i Vite. Interfejs po polsku.
 
 - gotowe plansze i trzy poziomy losowe (9×9, 16×16, 30×16); pierwsze kliknięcie jest zawsze bezpieczne
 - kaskadowe odkrywanie, flagi, odkrywanie sąsiadów, licznik min, czas i rekordy
-- tryb ciemny i układ mobilny z przełącznikiem flag
+- motyw jasny i ciemny oraz układ mobilny z przełącznikiem flag
 
 ## Sterowanie
 
@@ -22,7 +22,7 @@ Saper w przeglądarce zbudowany w React, TypeScript i Vite. Interfejs po polsku.
 
 ## Instalacja
 
-Wymaga Node.js 23 or newer.
+Wymaga Node.js 23 lub nowszego.
 
 ```bash
 git clone https://github.com/jynq/jyn-saper.git
