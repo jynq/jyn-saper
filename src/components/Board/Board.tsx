@@ -24,7 +24,6 @@ export function Board({ board, flagMode, onReveal, onFlag }: Props) {
   const tabStop = activeIndex < board.cells.length ? activeIndex : 0;
 
   function handlePrimary(index: number) {
-    // In flag mode a click on a revealed number still chords.
     if (flagMode && !board.cells[index].revealed) onFlag(index);
     else onReveal(index);
   }

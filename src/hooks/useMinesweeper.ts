@@ -41,8 +41,6 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
 
   const validMineCount = board.cells.filter((c) => c.mine).length;
   const flaggedCount = board.cells.filter((c) => c.flagged).length;
-  // Random boards get their mines on the first reveal, so until then
-  // the counter shows the declared mine count.
   const mineTotal =
     currentLevel.random && board.state === "idle"
       ? currentLevel.mineCount
@@ -68,7 +66,6 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
   function applyMove(next: Board) {
     if (next === board) return;
     const time = Date.now();
-    // Flagging alone doesn't start the timer, unless the game is won by flags alone.
     const start = startedAt ?? (next.state === "idle" ? null : time);
 
     if (startedAt === null && start !== null) setStartedAt(start);
@@ -110,7 +107,6 @@ export function useMinesweeper(levels: GameLevel[]): UseMinesweeper {
 
     let current = board;
     if (currentLevel.random && board.state === "idle") {
-      // Keep flags placed before the first reveal.
       const generated = createBoard({
         ...currentLevel,
         mines: generateMines(currentLevel, index),

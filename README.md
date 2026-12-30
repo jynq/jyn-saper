@@ -1,55 +1,42 @@
 # Saper
 
-Minesweeper in the browser, built with React 19 and TypeScript (Vite, SCSS modules). The game's interface is in Polish.
+**English** | [Polski](README.pl.md)
+
+Minesweeper in the browser, built with React, TypeScript and Vite. The interface is in Polish.
 
 **Play online:** https://saper.jyn.com.pl
 
-## Getting started
-
-Requires Node.js (tested on `v23.7.0`).
-
-```bash
-npm install
-npm run dev      # dev server, by default at http://localhost:5173
-npm run test     # tests (vitest)
-npm run lint     # ESLint
-npm run build    # type check and production build
-```
-
 ## Features
 
-- **Boards:** predefined boards from `src/data/saper-plansze.json` plus three random levels: Easy / Łatwy (9×9, 10 mines), Medium / Średni (16×16, 40 mines) and Hard / Trudny (30×16, 99 mines).
-- **Safe start:** the first click never hits a mine. On random boards, mines are placed only after the first move, skipping the clicked cell and its neighbours.
-- **Gameplay:** cascading reveal of empty cells, flags, revealing neighbours by clicking a number (chording), a mine counter, a timer and a best time for each board saved in `localStorage`.
-- **Game over:** a win or loss message with a "Play again" button; after a loss, all mines are shown, along with the mine that exploded and any wrongly placed flags.
-- **Look and feel:** dark mode (follows system settings), mobile-friendly layout, animations disabled with `prefers-reduced-motion`.
+- Predefined boards and three random levels (9×9, 16×16, 30×16); the first click is always safe
+- Cascading reveal, flags, chording, mine counter, timer and best times
+- Dark mode and a mobile layout with a flag toggle
 
 ## Controls
 
 | Action | Mouse | Keyboard |
 | --- | --- | --- |
-| Reveal a cell | left click | `Enter` / space |
-| Place / remove a flag | right click | `F` |
-| Move around the board | – | arrow keys |
+| Reveal | left click | `Enter` / space |
+| Flag | right click | `F` |
+| Move | – | arrow keys |
 
-On touch screens, turn on flag mode with the toggle below the board to place flags.
+## Installation
 
-## Project structure
+Requires Node.js 23 or newer.
 
-```
-src/
-  logic/board.ts           board logic (pure functions: creating, revealing, flagging)
-  logic/random.ts          mine placement for random levels
-  data/levels.ts           list of levels (from the JSON file and random ones)
-  hooks/useMinesweeper.ts  game state, timer, best times
-  components/              Board, Cell, StatusBar, LevelSelector, GameResult
-  styles/_variables.scss   shared variables (colours, spacing, dark theme)
+```bash
+git clone https://github.com/jynq/jyn-saper.git
+cd jyn-saper
+npm install
+npm run dev
 ```
 
-## Board data
+## Checks and build
 
-Loading levels from JSON tolerates errors in the data: duplicate mines are merged, mines outside the board are skipped, and the mine counter uses the actual mines on the board rather than the declared `mineCount`.
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-## Deployment
-
-`.github/workflows/deploy.yml` runs lint, tests and build on every pull request and push to `main`. Pushes to `main` also publish the `dist` folder to GitHub Pages. The workflow can also be started by hand from the Actions tab.
+Boards are in `src/data/saper-plansze.json`. Pushes to `main` are published to GitHub Pages.

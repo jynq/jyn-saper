@@ -4,7 +4,7 @@ export type Level = {
     width: number
     height: number
     mineCount: number
-    mines: [number, number][] // [x, y]
+    mines: [number, number][]
 }
 
 export type Cell = {
@@ -17,7 +17,7 @@ export type Cell = {
 export type Board = {
     width: number
     height: number
-    cells: Cell[] // row-major: index = y * width + x
+    cells: Cell[]
     state: 'idle' | 'playing' | 'won' | 'lost'
 }
 

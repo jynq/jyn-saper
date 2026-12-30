@@ -24,7 +24,6 @@ function getView(cell: CellType, gameState: Board["state"]): View {
   const won = gameState === "won";
   const lost = gameState === "lost";
 
-  // Only the mine the player stepped on is marked as revealed.
   if (cell.mine && cell.revealed) {
     return { content: "💥", label: "mina, wybuch", modifiers: ["revealed", "exploded"] };
   }
