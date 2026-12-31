@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: only light;
 
   --color-accent: #4f46e5;
   --color-accent-hover: #4338ca;
@@ -54,7 +54,7 @@
 }
 
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
 
   --color-accent: #818cf8;
   --color-accent-hover: #a5b4fc;
